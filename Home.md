@@ -54,7 +54,6 @@ Pod manager database schema may be like this：
 
 | Columns       | type         |description|
 |:--------:|:-------------:|:-----|
-
 |id | int(11) | primary key |
 |name | varchar | pod manager name |
 |ip | varchar | ip address |
