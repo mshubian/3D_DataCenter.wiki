@@ -29,7 +29,7 @@ integrate two or more pod managers into a singal one. It has a learning cost
 
 5. Pod manager venders want to sell more pod managers and there were not only one 
 verder.Users would have more pod managers before user deploy valence. If we don't support 
-muti-podm management,that user may unwilling to use Valence.
+muti-podm management,that would reflect a gap and user may unwilling to use Valence.
 
 If Valence could support muti-podmanager management , these problems were be fixed in time.
 Also it's the earlier the better to take this into consiferation !
@@ -40,6 +40,8 @@ Proposed change
 Add a Database table to stor the pod managers info dynamicly as well as some public api to
 let admins to do the management operations. Also this will effect other featurs like components
 inventory and compose operation, they would be need to specify a exist pod manager.
+
+And this would insert Database into valence platform. This also be a new change.
 
 
 Alternatives
@@ -66,10 +68,34 @@ Pod manager database schema may be like this：
 |updated_at | datetime | update time |
 
 
-
 REST API impact
 ---------------
-None
+Add some new public apis:
+```
+/api/pod_manager :                 
+         GET : get pod manager info with a param : <pod_manager_id>                       
+         PUT : update pod manager properties with body : <json:update_items>                         
+         POST : add a new pod_manager in the platform with body : <json:create_items>                    
+         DELETE : delete a exist pod_manager with a param : <pod_manager_id>                             
+```
+```
+/api/pod_manager/list:
+         GET : get pod manager list
+```
+
+Exist api impacts:     
+This will change a lot, because pod manager data is the parent data for exist components
+from data structure level.Chassis, rack, composed node are under a pod manager. So those 
+component listing api and compose operation would take pod manager into consideration.For 
+example:
+
+```
+GET /v1/nodes: could change to /v1/`pod_manager_id`/nodes or /v1/nodes?pod_manager_id=`pod_manager_id`     
+POST /v1/node: could change to /v1/`pod_manager_id`/node    
+```
+
+etc ...
+ 
 
 Driver API impact
 -----------------
@@ -81,9 +107,7 @@ None
 
 Security impact
 ---------------
-Xclarity admin credentials will be stored unencrypted in the Ironic DB.This will
-also be visible with the driver_info of the node when a node-show is issued.
-
+None
 
 Other end user impact
 ---------------------
@@ -91,7 +115,7 @@ None
 
 Scalability impact
 ------------------
-None
+Much improve valence's scalability 
 
 Performance Impact
 ------------------
@@ -99,12 +123,7 @@ None
 
 Other deployer impact
 ---------------------
-The following driver_info fields are required:
-  * ``xclarity_ip_address`` - IP address of the XClarity.
-  * ``xclarity_username`` - the username for the XClarity with administrator privileges.
-  * ``xclarity_password`` - the password for ``xclarity_username``
-  * ``xclarity_port`` - the port to be used by the XClarity.Default value is 443.
-
+None
 
 Developer impact
 ----------------
@@ -115,35 +134,33 @@ Implementation
 Assignee(s)
 -----------
 Primary assignee:
-  Brian.Hu 
+  Bian.Hu 
 
 Other contributors:
   None
 
 Work Items
 ----------
-* Add XClarityDriver conforming to base.PowerInterface
-* Implement XClarityPower module features
+* DB insert and table create, import sqlalchemy and other required lib.
+* API definition，urls design.
+* API implementation
+* Fix the gap for those effected api
+
 
 Dependencies
 ============
-*  This feature is targeted for Lenovo Product Servers.
-*  Depends on xclarityutils library.
+None
 
 Testing
 =======
-* Unit tests: Mocking Xclarity library.
-* 3rd-party CI: we would like to do it but do not have available hardware at this time.
+* Unit tests: Mocking Pod manager library.
 
 Documentation Impact
 ====================
-The required driver_info properties need be included in the documentation to
-instruct operators how to use XClarity Driver with Ironic.
+* TODO
 
 References
 ==========
-* [Xclarity Documention](http://shop.lenovo.com/us/en/systems/software/systems-management/xclarity/#tab-resources)
-
-* [XClarity Officical WebSite](http://shop.lenovo.com/us/en/systems/software/systems-management/xclarity)
+None
 
 
