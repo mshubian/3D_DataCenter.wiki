@@ -52,6 +52,20 @@ Data model impact
 Insert pod manager data and their releations between pod manager and components(chassis, composedNode, etc)
 Pod manager database schema may be like this：
 
+| Columns       | type         |description|
+|:--------:|:-------------:|:-----|
+
+|id | int(11) | primary key |
+|name | varchar | pod manager name |
+|ip | varchar | ip address |
+|username | varchar | auth: username |
+|password | varchar | auth: password |
+|url | varchar | pod manager url |
+|status | varchar | pod manager status:online/offline |
+|description | varchar | decribe to pod manager |
+|created_at | datetime | create time |
+|updated_at | datetime | update time |
+
 
 
 REST API impact
