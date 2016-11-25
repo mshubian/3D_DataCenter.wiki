@@ -61,7 +61,5 @@ ironic --debug driver-vendor-passthru valence test_connection
 The result would show the function returns defined in `vendor.py`.If we define some valence API caller
 here we could connect with valence really.
 
-
-
- 
+So we can make connection between ironic and valence by our customized commands or featurs.
 
