@@ -43,12 +43,6 @@ Not all these properties are required for valence, we just set priority for requ
 write child spec for each property and we would disscuss and contribute there.
 
 For example, shuquan has writen a child spec [pxe-rsd driver for ironic](https://review.openstack.org/#/c/401192/).
-And other spec could follow like this:
-* ironic valence management driver
-* ironic valence vender driver
-* ironic valence power driver
-
-
 
 Alternatives
 ------------
